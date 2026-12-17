@@ -13,7 +13,7 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME    = 'YOUR_DOCKERHUB_USERNAME/flask-jenkins-ci'
+        IMAGE_NAME    = 'ahdih/flask-jenkins-ci'
         IMAGE_TAG     = "${env.BUILD_NUMBER}"
         // pip cache lives OUTSIDE the workspace, so it survives between builds
         PIP_CACHE_DIR = '/var/lib/jenkins/.cache/pip'
@@ -26,7 +26,7 @@ pipeline {
                     branches: [[name: '*/main']],
                     extensions: [cloneOption(shallow: true, depth: 1, noTags: true)],
                     userRemoteConfigs: [[
-                        url: 'https://github.com/YOUR_GITHUB_USERNAME/flask-jenkins-ci.git',
+                        url: 'https://github.com/ahdikureja/Class-9-Debugging-and-Optimization-of-Jenkins-Build-Pipelines.git',
                         credentialsId: 'github-pat'
                     ]]
                 )
