@@ -27,7 +27,6 @@ pipeline {
                     extensions: [cloneOption(shallow: true, depth: 1, noTags: true)],
                     userRemoteConfigs: [[
                         url: 'https://github.com/ahdikureja/Class-9-Debugging-and-Optimization-of-Jenkins-Build-Pipelines.git',
-                        credentialsId: 'github-pat'
                     ]]
                 )
             }
