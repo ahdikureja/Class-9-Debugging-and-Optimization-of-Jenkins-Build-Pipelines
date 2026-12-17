@@ -6,7 +6,6 @@ A Dockerized Flask app that is checked out, tested, packaged and deployed automa
 GitHub  ->  Jenkins (EC2)  ->  Docker Hub  ->  Flask app live on EC2 (port 5000)
 ```
 
-Built as part of the Plus W IT & Japanese language course (Class 9), supported by AOTS and OEC.
 
 ---
 
@@ -98,6 +97,8 @@ Created the project, opened it in VS Code and pushed it to this public repositor
 - Ubuntu Server 24.04 LTS, `t3.small` (2 GB RAM), 20 GiB storage
 - Security group inbound rules: SSH (22), Jenkins (8080), Flask app (5000)
 - Connected with EC2 Instance Connect in the browser
+- <img width="468" height="225" alt="image" src="https://github.com/user-attachments/assets/967eb6c3-7124-4072-a7aa-d93c94a39db3" />
+
 
 ### 3. Installed tools on EC2
 Java 21, Jenkins LTS (using the 2026 repository signing key), Docker, Git and Python venv. The `jenkins` user was added to the `docker` group so pipelines can run Docker commands.
