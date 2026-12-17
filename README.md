@@ -110,6 +110,10 @@ Java 21, Jenkins LTS (using the 2026 repository signing key), Docker, Git and Py
 
 ### 5. Run
 **Build Now**, then followed the console output until `Finished: SUCCESS`, and opened the app at `http://<EC2-PUBLIC-IP>:5000`.
+<img width="468" height="225" alt="image" src="https://github.com/user-attachments/assets/aa65ecfb-4834-4f95-9efe-530ee7f93784" />
+<img width="468" height="253" alt="image" src="https://github.com/user-attachments/assets/528d3a57-1625-4cfe-9271-ba2ee7d092b2" />
+<img width="468" height="214" alt="image" src="https://github.com/user-attachments/assets/05bc5537-6aa6-4e8b-a34d-1d6dacf747c8" />
+
 
 ---
 
@@ -121,6 +125,8 @@ Following the lecture method: find the failing stage, read the log from the bott
 |---------|-------|-----|
 | GitHub repo was empty after "Publish" in VS Code | Files were never committed or pushed | Ran `git add`, `git commit`, set the correct `origin` URL, then `git push` |
 | Built-In Node went offline: *"Disk space is below threshold of 1.00 GiB … on /tmp"* | `/tmp` on the server is a small in-memory folder (~950 MB), below Jenkins's 1 GiB threshold | Pointed Jenkins's temp directory to the main disk (`-Djava.io.tmpdir=/var/lib/jenkins/tmp`) through a systemd override, restarted Jenkins, brought the node back online |
+<img width="468" height="221" alt="image" src="https://github.com/user-attachments/assets/88563eb0-459c-4997-b380-65d835414614" />
+
 | Forgot the Jenkins admin login | No saved password; the initial admin password file is removed after setup | Found the username in `/var/lib/jenkins/users/*/config.xml` and reset the password with a one-time Groovy init script, deleted afterwards |
 | GitHub token page kept erroring | Temporary GitHub problem | Not needed: the repo is public, so I removed `credentialsId` from the checkout step |
 | Push stage: `unauthorized: incorrect username or password` | The Jenkins credential held an old or incomplete Docker Hub token | Generated a fresh Docker Hub token and updated `dockerhub-creds` in Jenkins |
