@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy only the app code (tests and dev tools stay out of the image)
 COPY app.py .
+COPY templates/ templates/
 
 # Do not run as root
 RUN useradd --create-home appuser

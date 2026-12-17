@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flask on EC2 · Build {{ info.build }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --steel: #1F4E6B;
+      --steel-deep: #163A50;
+      --signal: #F2B705;
+      --paper: #EEF1F2;
+      --card: #FFFFFF;
+      --ink: #17212B;
+      --muted: #56646F;
+      --line: #CDD5DA;
+      --ok: #2E8B57;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101820;
+        --card: #18232D;
+        --ink: #E8EDF0;
+        --muted: #9AA8B2;
+        --line: #2C3A46;
+        --ok: #4CC38A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+    }
+    .door {
+      background:
+        repeating-linear-gradient(90deg,
+          rgba(255,255,255,.06) 0 14px, rgba(0,0,0,.10) 14px 28px),
+        var(--steel);
+      color: #fff;
+      padding: 56px 24px 64px;
+      border-bottom: 10px solid var(--signal);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,0,0,.25);
+      padding: 6px 14px; border-radius: 999px;
+      font-weight: 500; font-size: 14px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #4CC38A;
+      box-shadow: 0 0 0 0 rgba(76,195,138,.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 10px rgba(76,195,138,0); }
+      100% { box-shadow: 0 0 0 0 rgba(76,195,138,0); }
+    }
+    h1 {
+      font-family: "Saira Stencil One", "Arial Black", sans-serif;
+      font-weight: 400;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 1;
+      margin: 22px 0 14px;
+      letter-spacing: .5px;
+    }
+    .lede { max-width: 60ch; margin: 0; color: #D6E2EA; font-size: 18px; }
+    main { padding: 48px 24px 64px; }
+    h2 { font-size: 22px; font-weight: 600; margin: 0 0 18px; }
+    .track {
+      list-style: none; margin: 0 0 56px; padding: 0;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+      counter-reset: stage;
+    }
+    .track li {
+      position: relative; padding: 0 12px 0 0;
+      counter-increment: stage;
+    }
+    .track li::before {
+      content: counter(stage);
+      display: grid; place-items: center;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--ok); color: #fff; font-weight: 600;
+      position: relative; z-index: 1;
+    }
+    .track li::after {
+      content: ""; position: absolute;
+      top: 19px; left: 40px; right: 0; height: 3px;
+      background: var(--ok);
+    }
+    .track li:last-child::after { display: none; }
+    .track strong { display: block; margin-top: 12px; }
+    .track span { color: var(--muted); font-size: 14px; }
+    .manifest {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--signal);
+    }
+    .manifest div { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .manifest dt { color: var(--muted); font-size: 14px; }
+    .manifest dd {
+      margin: 4px 0 0; font-weight: 600; font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    .code { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .links { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .links a {
+      color: var(--ink); text-decoration: none;
+      border: 2px solid var(--ink); padding: 8px 16px; font-weight: 500;
+    }
+    .links a:hover, .links a:focus-visible {
+      background: var(--ink); color: var(--paper); outline: none;
+    }
+    footer {
+      color: var(--muted); font-size: 14px;
+      padding: 24px; border-top: 1px solid var(--line);
+    }
+    @media (max-width: 760px) {
+      .track { grid-template-columns: 1fr; gap: 18px; }
+      .track li { padding: 0 0 0 56px; min-height: 40px; }
+      .track li::before { position: absolute; left: 0; top: 0; }
+      .track li::after {
+        top: 40px; left: 19px; right: auto; width: 3px; height: 18px;
+      }
+      .track strong { margin-top: 0; }
+      .manifest { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="door">
+    <div class="wrap">
+      <span class="status"><span class="dot"></span> Live on AWS EC2</span>
+      <h1>Shipped by Jenkins</h1>
+      <p class="lede">This Flask app was checked out, tested, packaged into a
+        Docker image and deployed automatically by a Jenkins CI/CD pipeline.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <h2>How this page got here</h2>
+    <ol class="track">
+      {% for name, detail in stages %}
+      <li><strong>{{ name }}</strong><span>{{ detail }}</span></li>
+      {% endfor %}
+    </ol>
+
+    <h2>Deployment details</h2>
+    <dl class="manifest">
+      <div><dt>Jenkins build</dt><dd>#{{ info.build }}</dd></div>
+      <div><dt>Git commit</dt><dd class="code">{{ info.commit }}</dd></div>
+      <div><dt>Docker image</dt><dd class="code">{{ info.image }}</dd></div>
+      <div><dt>Container</dt><dd class="code">{{ info.container }}</dd></div>
+      <div><dt>Python</dt><dd>{{ info.python }}</dd></div>
+      <div><dt>Started</dt><dd>{{ info.started }}</dd></div>
+    </dl>
+
+    <div class="links">
+      <a href="/health">Check health</a>
+      <a href="/api/info">View build info as JSON</a>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Class 9 project: AI-assisted debugging and optimization of Jenkins build pipelines.</div>
+  </footer>
+</body>
+</html>

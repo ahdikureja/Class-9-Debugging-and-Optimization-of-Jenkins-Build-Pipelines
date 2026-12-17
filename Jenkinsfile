@@ -26,7 +26,7 @@ pipeline {
                     branches: [[name: '*/main']],
                     extensions: [cloneOption(shallow: true, depth: 1, noTags: true)],
                     userRemoteConfigs: [[
-                        url: 'https://github.com/ahdikureja/Class-9-Debugging-and-Optimization-of-Jenkins-Build-Pipelines.git',
+                        url: 'https://github.com/ahdikureja/Class-9-Debugging-and-Optimization-of-Jenkins-Build-Pipelines.git'
                     ]]
                 )
             }
@@ -87,9 +87,15 @@ pipeline {
 
         stage('Deploy') {
             steps {
+                // Build details are passed in so the web page can show them.
+                // --restart unless-stopped brings the app back after an EC2 reboot.
                 sh '''
                     docker rm -f flask-app || true
-                    docker run -d --name flask-app -p 5000:5000 $IMAGE_NAME:$IMAGE_TAG
+                    docker run -d --name flask-app --restart unless-stopped -p 5000:5000 \
+                        -e BUILD_NUMBER="$BUILD_NUMBER" \
+                        -e IMAGE_TAG="$IMAGE_NAME:$IMAGE_TAG" \
+                        -e GIT_COMMIT="$(git rev-parse --short HEAD)" \
+                        $IMAGE_NAME:$IMAGE_TAG
                 '''
             }
         }
